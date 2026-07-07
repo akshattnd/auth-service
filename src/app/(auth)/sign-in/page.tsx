@@ -48,7 +48,7 @@ export default function SignInPage() {
     const result = await authClient.signIn.email({
       email: values.email,
       password: values.password,
-      callbackURL: "/",
+      callbackURL: "/profile",
     });
 
     if (result.error) {
@@ -58,7 +58,7 @@ export default function SignInPage() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push("/profile");
     router.refresh();
   };
 

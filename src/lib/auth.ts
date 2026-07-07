@@ -11,5 +11,13 @@ export const auth = betterAuth({
     emailAndPassword: { 
     enabled: true, 
   },
+  user:{
+    additionalFields:{
+      bio:{
+        type:"string",
+        required:false,
+      }
+    },
+  },
     plugins: [nextCookies()] // make sure this is the last plugin in the array
 })
