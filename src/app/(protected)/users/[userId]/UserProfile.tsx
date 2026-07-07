@@ -42,9 +42,9 @@ export function UserProfile({ user }: UserProfileProps) {
           <CardDescription>{user.email}</CardDescription>
         </div>
 
-        <Badge variant={user.emailVerified ? "default" : "secondary"}>
+        {/* <Badge variant={user.emailVerified ? "default" : "secondary"}>
           {user.emailVerified ? "Verified" : "Not Verified"}
-        </Badge>
+        </Badge> */}
       </CardHeader>
 
       <Separator />
@@ -61,11 +61,11 @@ export function UserProfile({ user }: UserProfileProps) {
         <Separator />
 
         <div className="grid md:grid-cols-2 gap-6">
-          <div>
+          {/* <div>
             <p className="text-sm text-muted-foreground">User ID</p>
 
             <p className="font-medium break-all">{user.id}</p>
-          </div>
+          </div> */}
 
           <div>
             <p className="text-sm text-muted-foreground">Created</p>

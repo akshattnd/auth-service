@@ -2,7 +2,8 @@
 
 import { ColumnDef } from "@tanstack/react-table";
 import { type User } from "@/types/user.types";
-
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 export const columns: ColumnDef<User>[] = [
   {
     accessorKey: "name",
@@ -38,5 +39,17 @@ export const columns: ColumnDef<User>[] = [
     accessorKey: "createdAt",
     header: "Created",
     cell: ({ row }) => new Date(row.original.createdAt).toLocaleDateString(),
+  },
+  {
+    id: "actions",
+    header: "Actions",
+    cell: ({ row }) => (
+      <Button variant="outline" size="sm">
+        <Link href={`/users/${row.original.id}`}>
+          View Profile
+        </Link>
+      </Button>
+    ),
+    enableSorting: false,
   },
 ];

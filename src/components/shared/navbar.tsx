@@ -26,6 +26,17 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-4 ">
+          
+          {data && (
+            <Link href="/users" className="text-md hover:underline">
+              Users
+            </Link>
+          )}
+          {data && (
+            <Link href="/profile" className="text-md hover:underline">
+              Profile
+            </Link>
+          )}
           {data ? (
             <Button variant="destructive" onClick={handleLogout}>
               Logout
@@ -38,11 +49,6 @@ export function Navbar() {
             >
               Login
             </Button>
-          )}
-          {data && (
-            <Link href="/profile" className="text-md hover:underline">
-              Profile
-            </Link>
           )}
         </div>
       </div>
