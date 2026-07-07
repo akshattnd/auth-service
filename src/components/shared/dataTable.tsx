@@ -109,12 +109,10 @@ export function DataTable<TData, TValue>({
                       <div className="flex items-center gap-2">
                         {flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
 
-                        {sorted === "asc" && (
-                          <span className="text-xs">▲</span>
-                        )}
+                        {sorted === "asc" && <span className="text-xs">▲</span>}
 
                         {sorted === "desc" && (
                           <span className="text-xs">▼</span>
@@ -135,7 +133,7 @@ export function DataTable<TData, TValue>({
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -158,8 +156,7 @@ export function DataTable<TData, TValue>({
       {/* Footer */}
       <div className="flex items-center justify-between">
         <div className="text-sm text-muted-foreground">
-          Showing page{" "}
-          <strong>{pagination.page}</strong> of{" "}
+          Showing page <strong>{pagination.page}</strong> of{" "}
           <strong>{pagination.totalPages}</strong> (
           <strong>{pagination.total}</strong> total records)
         </div>

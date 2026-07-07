@@ -1,16 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  OnChangeFn,
-  SortingState,
-  Updater,
-} from "@tanstack/react-table";
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/navigation";
+import { OnChangeFn, SortingState, Updater } from "@tanstack/react-table";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export interface UseServerTableOptions {
   defaultPage?: number;
@@ -63,8 +55,7 @@ export function useServerTable({
   const sortBy = searchParams.get("sortBy") ?? defaultSortBy;
 
   const sortOrder =
-    (searchParams.get("sortOrder") as "asc" | "desc") ??
-    defaultSortOrder;
+    (searchParams.get("sortOrder") as "asc" | "desc") ?? defaultSortOrder;
 
   const urlSearch = searchParams.get("search") ?? "";
 
@@ -82,19 +73,14 @@ export function useServerTable({
     }
   }, [urlSearch]);
 
-  const debouncedSearch = useDebounce(
-    search,
-    searchDebounceMs
-  );
+  const debouncedSearch = useDebounce(search, searchDebounceMs);
 
   /**
    * Helper for updating URL.
    */
   const replaceParams = useCallback(
     (updates: Record<string, string | number>) => {
-      const params = new URLSearchParams(
-        searchParams.toString()
-      );
+      const params = new URLSearchParams(searchParams.toString());
 
       Object.entries(updates).forEach(([key, value]) => {
         params.set(key, String(value));
@@ -108,7 +94,7 @@ export function useServerTable({
         scroll: false,
       });
     },
-    [pathname, router, searchParams]
+    [pathname, router, searchParams],
   );
 
   /**
@@ -133,7 +119,7 @@ export function useServerTable({
         desc: sortOrder === "desc",
       },
     ],
-    [sortBy, sortOrder]
+    [sortBy, sortOrder],
   );
 
   /**
@@ -143,27 +129,23 @@ export function useServerTable({
     (page: number) => {
       replaceParams({ page });
     },
-    [replaceParams]
+    [replaceParams],
   );
 
-  const onSortingChange: OnChangeFn<SortingState> =
-    useCallback(
-      (updater: Updater<SortingState>) => {
-        const next =
-          typeof updater === "function"
-            ? updater(sorting)
-            : updater;
+  const onSortingChange: OnChangeFn<SortingState> = useCallback(
+    (updater: Updater<SortingState>) => {
+      const next = typeof updater === "function" ? updater(sorting) : updater;
 
-        if (!next.length) return;
+      if (!next.length) return;
 
-        replaceParams({
-          sortBy: next[0].id,
-          sortOrder: next[0].desc ? "desc" : "asc",
-          page: 1,
-        });
-      },
-      [replaceParams, sorting]
-    );
+      replaceParams({
+        sortBy: next[0].id,
+        sortOrder: next[0].desc ? "desc" : "asc",
+        page: 1,
+      });
+    },
+    [replaceParams, sorting],
+  );
 
   const query: ServerTableQuery = {
     page,
