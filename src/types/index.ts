@@ -1,1 +1,1 @@
-export {profileUpdateSchema, type ProfileUpdateValues} from "./user.types"
+export { profileUpdateSchema, type ProfileUpdateValues } from "./user.types";
