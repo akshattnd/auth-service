@@ -2,7 +2,7 @@
 
 import { DataTable } from "@/components/shared/dataTable";
 import { useServerTable } from "@/hooks/useServerTable";
-import { useUsers } from "@/hooks/useUsers";
+import { useUsers } from "@/hooks/users/useUsers";
 
 import { columns } from "./userColumns";
 
