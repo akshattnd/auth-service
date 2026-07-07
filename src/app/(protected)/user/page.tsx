@@ -1,11 +1,21 @@
 "use client";
 
 import { DataTable } from "@/components/shared/dataTable";
-import { columns } from "./userColumns";
+import { useServerTable } from "@/hooks/useServerTable";
 import { useUsers } from "@/hooks/useUsers";
 
+import { columns } from "./userColumns";
+
 export default function UsersPage() {
-  const { data, isPending, isError, error } = useUsers();
+  const table = useServerTable({
+    defaultPage: 1,
+    defaultLimit: 10,
+    defaultSortBy: "name",
+    defaultSortOrder: "asc",
+    searchDebounceMs: 500,
+  });
+
+  const { data, isPending, isError, error } = useUsers(table.query);
 
   if (isPending) {
     return (
@@ -26,11 +36,17 @@ export default function UsersPage() {
       </div>
     );
   }
+
   return (
     <div className="container mx-auto py-10">
       <h1 className="mb-5 text-2xl font-bold">User Directory</h1>
 
-      <DataTable columns={columns} data={data.data} searchKey="name" />
+      <DataTable
+        columns={columns}
+        data={data.data}
+        pagination={data.pagination}
+        {...table.tableProps}
+      />
     </div>
   );
 }
