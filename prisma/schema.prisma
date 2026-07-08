@@ -51,6 +51,11 @@ model user {
   bio           String?
   account       account[]
   session       session[]
+    // Users that follow this user
+  followers     Follow[] @relation("UserFollowers")
+
+  // Users this user follows
+  following     Follow[] @relation("UserFollowing")
 }
 
 model verification {
@@ -62,4 +67,17 @@ model verification {
   updatedAt  DateTime @default(now()) @db.Timestamptz(6)
 
   @@index([identifier])
+}
+model Follow {
+  followerId  String
+  followingId String
+
+  follower    user @relation("UserFollowing", fields: [followerId], references: [id], onDelete: Cascade)
+  following   user @relation("UserFollowers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+
+  @@id([followerId, followingId])
+  @@index([followingId])
+  @@index([followerId])
 }

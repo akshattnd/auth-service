@@ -19,12 +19,12 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {profileUpdateSchema, type ProfileUpdateValues} from "@/types"
+import { profileUpdateSchema, type ProfileUpdateValues } from "@/types";
 import { toast } from "sonner";
 
 type ProfileUser = {
   name?: string | null;
-  email?: string | null;    
+  email?: string | null;
   image?: string | null;
   bio?: string | null;
 };
@@ -34,8 +34,6 @@ type ProfileUpdateFormProps = {
 };
 
 export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
- 
-
   const form = useForm<ProfileUpdateValues>({
     resolver: zodResolver(profileUpdateSchema),
     defaultValues: {
@@ -61,8 +59,6 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
   const watchedBio = form.watch("bio");
 
   const onSubmit = async (values: ProfileUpdateValues) => {
- 
-
     const result = await authClient.updateUser({
       name: values.name,
       image: values.image || undefined,
@@ -74,7 +70,7 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
       return;
     }
 
-    toast.success("Profile updated successfully");;
+    toast.success("Profile updated successfully");
   };
 
   return (
@@ -107,7 +103,11 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
           </div>
         </div>
 
-        <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+          className="space-y-6"
+        >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Controller
               control={form.control}
@@ -141,7 +141,9 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
                       readOnly
                       aria-invalid={fieldState.invalid}
                     />
-                    <FieldDescription>Email cannot be changed here.</FieldDescription>
+                    <FieldDescription>
+                      Email cannot be changed here.
+                    </FieldDescription>
                     <FieldError errors={[fieldState.error]} />
                   </FieldContent>
                 </Field>
@@ -206,7 +208,6 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
               {form.formState.isSubmitting ? "Saving..." : "Save changes"}
             </Button>
           </div>
-
         </form>
       </CardContent>
     </Card>

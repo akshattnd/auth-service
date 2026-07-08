@@ -36,9 +36,7 @@ export default function ProfilePage() {
   return (
     <div className="container mx-auto max-w-4xl py-10 px-4">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Profile Settings
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight">Profile Settings</h1>
 
         <p className="mt-2 text-muted-foreground">
           Manage your personal information and profile picture.
